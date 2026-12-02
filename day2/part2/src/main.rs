@@ -50,15 +50,13 @@ fn best_endpoint(freq_map: &mut HashMap<char, i32>, wp_map: &HashMap<char, i32>,
         if !freq_map.contains_key(&target) {
             continue;
         }
-        
-        let dist = dist_to_waypoint(wp_map, curr, target);
 
         *freq_map.get_mut(&target).unwrap() -= 1;
         if freq_map[&target] == 0 {
             freq_map.remove(&target);
         }
 
-        return (target, dist);
+        return (target, dist_to_waypoint(wp_map, curr, target));
     }
 
     unreachable!("hopefully.")
