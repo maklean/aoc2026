@@ -36,5 +36,5 @@ fn dist_to_waypoint(wp_map: &HashMap<char, i32>, curr: char, target: char) -> i3
         return dist;
     }
 
-    return NUM_WAYPOINTS + dist;
+    NUM_WAYPOINTS + dist
 }
