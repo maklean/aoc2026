@@ -49,14 +49,10 @@ fn is_square(grid: &Grid, top_left_r: usize, top_left_c: usize, w: usize) -> boo
         let r = top_left_r + (dr * w);
         let c = top_left_c + (dc * w);
 
-        if !in_bounds(grid, r, c) {
-            return false;
-        }
-
-        if grid[r][c] != TREE {
+        if !in_bounds(grid, r, c) || grid[r][c] != TREE {
             return false;
         }
     }
-
+    
     true
 }
