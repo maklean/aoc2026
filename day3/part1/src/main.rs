@@ -7,7 +7,7 @@ const TREE: char = '#';
 fn main() {
     let input = fs::read_to_string("input.txt").unwrap();
 
-    let grid: Grid  = input
+    let grid: Grid = input
         .lines()
         .into_iter()
         .fold(Vec::new(), |mut v, r| {
@@ -53,6 +53,6 @@ fn is_square(grid: &Grid, top_left_r: usize, top_left_c: usize, w: usize) -> boo
             return false;
         }
     }
-    
+
     true
 }

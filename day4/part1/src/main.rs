@@ -2,6 +2,8 @@ use std::cmp::min;
 use std::fs;
 use std::collections::HashSet;
 
+const UNKNOWN: char = '?';
+
 fn main() {
     let input = fs::read_to_string("input.txt").unwrap();
 
@@ -30,7 +32,7 @@ fn is_valid_k(k: i32, barcode: &str) -> bool {
     let mut rows: Vec<HashSet<char>> = vec![HashSet::new(); min(k, barcode.len())];
 
     for (i, c) in barcode.chars().enumerate() {
-        if c == '?' {
+        if c == UNKNOWN {
             continue;
         }
 
