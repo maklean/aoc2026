@@ -36,7 +36,7 @@ fn find_middle(graph: &mut Graph) -> i32 {
 }
 
 fn build_graph(input: &str) -> Graph {
-    // id -> connection count
+    // id -> connections
     let mut graph: Graph = HashMap::new();
 
     for line in input.lines() {
