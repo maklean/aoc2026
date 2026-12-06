@@ -37,10 +37,8 @@ fn backtrack(curr: i32, nums: &mut HashSet<i32>, cmds: &Vec<Command>) {
     }
 
     for cmd in cmds {
-        let result = do_command(curr, cmd);
-
-        match result {
-            CommandResult::Changed(n_curr) => backtrack(n_curr, nums, cmds),
+        match do_command(curr, cmd) {
+            CommandResult::Changed(curr) => backtrack(curr, nums, cmds),
             CommandResult::Unchanged => continue
         }
     }
